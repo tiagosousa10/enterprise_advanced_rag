@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -26,7 +27,7 @@ class Settings(BaseSettings):
     aws_region: str = "us-east-1"
 
     tavily_api_key:str =""
-    jwt_secret: str = ""
+    jwt_secret: str
     jwt_expiration_minutes: int = 60
 
     rate_limit_requests:int = 20
@@ -67,6 +68,13 @@ class Settings(BaseSettings):
 
     log_json : bool = False
     log_level: str = "INFO"
+
+    @field_validator("jwt_secret")
+    @classmethod
+    def _non_empty_secret(cls, v: str) -> str:
+        if not v or len(v) < 32:
+            raise ValueError("JWT_SECRET must be set and at least 32 chars")
+        return v
 
 
 settings = Settings()
