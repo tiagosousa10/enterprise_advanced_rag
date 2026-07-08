@@ -38,7 +38,7 @@ async def _ping_redis() -> bool:
     try:
         from upstash_redis import Redis
 
-        redis = Redis(url=settings.upstash_redis_url, token=settings.upstash_redis_token)
+        redis = Redis(url=settings.upstash_redis_rest_url, token=settings.upstash_redis_rest_token)
         redis.ping()
         return True
     except Exception as exc:

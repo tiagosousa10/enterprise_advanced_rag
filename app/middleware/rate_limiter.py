@@ -8,7 +8,7 @@ _redis_client: Redis | None = None
 def get_redis_client() -> Redis:
     global _redis_client
     if _redis_client is None:
-        _redis_client = Redis(url=settings.upstash_redis_url, token=settings.upstash_redis_token)
+        _redis_client = Redis(url=settings.upstash_redis_rest_url, token=settings.upstash_redis_rest_token)
     return _redis_client
 
 class RateLimiter:

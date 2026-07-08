@@ -14,8 +14,8 @@ class Settings(BaseSettings):
 
     database_url :str ="postgresql://postgres:postgres@localhost:5432/adv_rag"
 
-    upstash_redis_url:str = ""
-    upstash_redis_token:str = ""
+    upstash_redis_rest_url:str = ""
+    upstash_redis_rest_token:str = ""
     cache_ttl_embeddings:int = 604_800
     cache_ttl_rag: int = 3_600
     cache_ttl_sql_gen:int = 86_400
