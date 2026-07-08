@@ -63,7 +63,7 @@ class Settings(BaseSettings):
     self_reflective_enabled_by_default: bool = False
 
     vanna_model:str = "gpt-4o"
-    vanna_temperatura: float = 0.0
+    vanna_temperature: float = 0.0
     vanna_seed: int = 42
 
     log_json : bool = False
